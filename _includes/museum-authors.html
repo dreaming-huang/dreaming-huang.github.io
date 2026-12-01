@@ -1,0 +1,9 @@
+{% assign item = include.item %}
+{% if item.author %}
+  {% if item.author.size > 0 and item.author[0] %}
+    {% capture author_list %}{{ item.author | join: ", " }}{% endcapture %}
+  {% else %}
+    {% assign author_list = item.author %}
+  {% endif %}
+  <p class="authors">{{ author_list | replace: "Junming Huang", "<strong>Junming Huang</strong>" }}</p>
+{% endif %}

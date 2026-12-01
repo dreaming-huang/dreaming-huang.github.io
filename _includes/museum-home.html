@@ -1,0 +1,96 @@
+<section class="hero" id="about">
+  <div class="wrap">
+    <p class="kicker">Ph.D. student, Zhejiang University</p>
+    <h1>{{ site.author.name }}</h1>
+    <p class="cn">黄俊铭</p>
+    <figure class="exhibit">
+      <img src="{{ '/images/xixishidi.jpg' | relative_url }}" alt="Portrait of Junming Huang standing by a river in Hangzhou." width="1080" height="1440">
+      <figcaption>Junming Huang · Hangzhou</figcaption>
+    </figure>
+    <p class="bio">I am a Ph.D. student at the <a href="http://www.cad.zju.edu.cn/#">State Key Lab of CAD&amp;CG</a>, Zhejiang University, under the supervision of <a href="http://www.cad.zju.edu.cn/home/weiweixu/">Prof. Weiwei Xu</a>, since 2023. Prior to this, I received my B.E. degree from the School of Software at Yunnan University in 2023. My primary research interests lie in Generative Models (including MLLMs and Diffusion Models), Computer Graphics, and Embodied AI.</p>
+  </div>
+</section>
+<div class="rule" aria-hidden="true"></div>
+<section class="section" id="research">
+  <div class="wrap">
+    <p class="kicker">Focus</p>
+    <h2>Research interests</h2>
+    <ul class="interests reveal">
+      <li>Generative Models (including MLLMs and Diffusion Models)</li>
+      <li>Computer Graphics</li>
+      <li>Embodied AI</li>
+    </ul>
+  </div>
+</section>
+<div class="rule" aria-hidden="true"></div>
+<section class="section" id="news">
+  <div class="wrap">
+    <p class="kicker">Updates</p>
+    <h2>News</h2>
+    <ul class="news-list reveal">
+      <li><time>May 2026</time><p><cite>CG-MLLM: Captioning and Generating 3D content via Multi-modal Large Language Models</cite> was accepted to ICML 2026.</p></li>
+      <li><time>Nov 2025</time><p><cite>VividAnimator: An End-to-End Audio and Pose-driven Half-Body Human Animation Framework</cite> was accepted as an Oral paper at WACV 2026. The oral presentation is available on <a href="https://www.youtube.com/watch?v=HSvUCdF0dqE">YouTube</a>.</p></li>
+      <li><time>May 2025</time><p><cite>Physically Based Facial Texture Generation in the Wild</cite> was accepted to IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI) 2025.</p></li>
+      <li><time>Apr 2025</time><p><cite>BuildingBlock: A Hybrid Approach for Structured Building Generation</cite> was accepted to ACM SIGGRAPH 2025. The oral presentation is available on <a href="https://www.youtube.com/watch?v=iqTd2-4jPDs">YouTube</a>.</p></li>
+    </ul>
+  </div>
+</section>
+<div class="rule" aria-hidden="true"></div>
+<section class="section" id="publications">
+  <div class="wrap">
+    <p class="kicker">Catalog</p>
+    <h2>Publications</h2>
+    {% include museum-catalog.html %}
+  </div>
+</section>
+<div class="rule" aria-hidden="true"></div>
+<section class="section" id="projects">
+  <div class="wrap">
+    <p class="kicker">Gallery</p>
+    <h2>Projects</h2>
+    {% include museum-projects.html %}
+  </div>
+</section>
+<div class="rule" aria-hidden="true"></div>
+<section class="section" id="experience">
+  <div class="wrap">
+    <p class="kicker">Industry</p>
+    <h2>Experience</h2>
+    <article class="job reveal">
+      <h3>Research Intern (Computer Graphics, 3D Generation) @ <a href="https://www.tencent.com/en-us/index.html" target="_blank" rel="noopener noreferrer">Tencent</a></h3>
+      <p class="when">Apr 2024 – Present</p>
+      <ul>
+        <li>Developed a diffusion model-guided method for structured building generation using procedural content generation (PCG).</li>
+        <li>A paper accepted by SIGGRAPH 2025.</li>
+        <li>Developed a Unified MLLM for 3D understanding and generation.</li>
+        <li>A paper accepted by ICML 2026.</li>
+      </ul>
+    </article>
+    <article class="job reveal">
+      <h3>Research Intern (Computer Graphics, Digital Human Generation) @ <a href="https://ir.kuaishou.com/" target="_blank" rel="noopener noreferrer">Kuaishou</a></h3>
+      <p class="when">Apr 2023 – Apr 2024</p>
+      <ul>
+        <li>Led the research and development of a text-driven facial material generation method.</li>
+        <li>A paper accepted by TPAMI and one national invention patent.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+<div class="rule" aria-hidden="true"></div>
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <p class="kicker">Correspondence</p>
+    <h2>Contact</h2>
+    <p class="email"><a href="mailto:{{ site.author.email }}">{{ site.author.email | replace: "@", " [AT] " }}</a></p>
+    <p>Hangzhou · Zhejiang University</p>
+    <ul class="social">
+      <li><a href="mailto:{{ site.author.email }}">Email</a></li>
+      <li><a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+      <li><a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://huggingface.co/JreamH" target="_blank" rel="noopener noreferrer">Hugging Face</a></li>
+      <li><a href="{{ site.author.orcid }}" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+      <li><a href="{{ site.author.semantic }}" target="_blank" rel="noopener noreferrer">Semantic Scholar</a></li>
+      <li><a href="https://dblp.dagstuhl.de/pid/32/8393-2.html" target="_blank" rel="noopener noreferrer">DBLP</a></li>
+    </ul>
+  </div>
+</section>
