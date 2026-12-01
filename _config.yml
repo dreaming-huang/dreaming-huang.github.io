@@ -23,7 +23,7 @@ site_theme              : "default"
 title                   : "Home"
 title_separator         : "-"
 name                    : &name "Junming Huang"
-description             : &description "Personal academic website of Junming Huang, a Master's student at Zhejiang University specializing in Computer Graphics and AI."
+description             : &description "Personal academic website of Junming Huang, a Ph.D. student at the State Key Lab of CAD&CG, Zhejiang University."
 url                     : "https://dreaming-huang.github.io" # Native GitHub Pages user site. Custom domains are optional aliases, not the canonical host.
 baseurl                 : "" # Must stay empty so root assets and canonicals resolve on dreaming-huang.github.io.
 repository              : "dreaming-huang/dreaming-huang.github.io" # Correct: The repository for your site
@@ -36,7 +36,7 @@ author:
   avatar           : "xixishidi.jpg"
   name             : "Junming Huang"
   pronouns         : ""  
-  bio              : "A cool boy(fake)"
+  bio              :
   location         : "HangZhou"
   employer         : "Zhejiang University"
   uri              : # URL
@@ -281,10 +281,10 @@ defaults:
       path: ""
       type: publications
     values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
+      layout: museum-paper
+      author_profile: false
+      share: false
+      comments: false
   # _portfolio
   - scope:
       path: ""

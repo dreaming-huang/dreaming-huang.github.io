@@ -1,0 +1,37 @@
+{% assign item = include.item %}
+{% assign variant = include.variant | default: "entry" %}
+{% assign alt = item.alt | default: item.title %}
+{% assign teaser = item.teaser %}
+{% assign ext = "" %}
+{% if teaser %}
+  {% assign ext = teaser | split: "." | last | downcase %}
+{% endif %}
+{% capture media %}
+  {% if variant == "entry" and item.poster %}
+    <img src="{{ item.poster | prepend: '/images/' | relative_url }}" alt="{{ alt | escape }}">
+  {% elsif ext == "mp4" %}
+    {% if teaser contains "://" %}
+      {% assign src = teaser %}
+    {% else %}
+      {% assign src = teaser | prepend: "/images/" | relative_url %}
+    {% endif %}
+    <video autoplay muted loop playsinline preload="metadata"{% if item.poster %} poster="{{ item.poster | prepend: '/images/' | relative_url }}"{% endif %} aria-label="{{ alt | escape }}">
+      <source src="{{ src }}" type="video/mp4">
+    </video>
+  {% elsif teaser %}
+    {% if teaser contains "://" %}
+      {% assign src = teaser %}
+    {% else %}
+      {% assign src = teaser | prepend: "/images/" | relative_url %}
+    {% endif %}
+    <img src="{{ src }}" alt="{{ alt | escape }}">
+  {% endif %}
+{% endcapture %}
+{% assign media_stripped = media | strip %}
+{% if media_stripped != "" %}
+  {% if variant == "project" %}
+    <div class="mat">{{ media }}</div>
+  {% else %}
+    {{ media }}
+  {% endif %}
+{% endif %}

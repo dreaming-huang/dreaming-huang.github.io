@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f1e8">
+  {% assign page_title = page.title | default: site.author.name | markdownify | strip_html | strip_newlines %}
+  {% if page.url == "/" %}
+    <title>{{ site.author.name }} — 黄俊铭</title>
+  {% else %}
+    <title>{{ page_title }} — {{ site.author.name }}</title>
+  {% endif %}
+  {% assign desc = page.description | default: site.description | markdownify | strip_html | strip_newlines %}
+  <meta name="description" content="{{ desc | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:locale" content="en">
+  <meta property="og:site_name" content="{{ site.author.name }}">
+  <meta property="og:title" content="{% if page.url == "/" %}{{ site.author.name }} — 黄俊铭{% else %}{{ page_title }}{% endif %}">
+  <meta property="og:description" content="{{ desc | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  {% assign share_image = "/images/xixishidi.jpg" %}
+  {% if page.poster %}
+    {% assign share_image = page.poster | prepend: "/images/" %}
+  {% elsif page.teaser %}
+    {% assign teaser_ext = page.teaser | split: "." | last | downcase %}
+    {% if teaser_ext == "png" or teaser_ext == "jpg" or teaser_ext == "jpeg" or teaser_ext == "webp" %}
+      {% assign share_image = page.teaser | prepend: "/images/" %}
+    {% endif %}
+  {% endif %}
+  <meta property="og:image" content="{{ share_image | absolute_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/apple-touch-icon-180x180.png' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg' | relative_url }}">
+  <link rel="icon" type="image/png" href="{{ '/images/favicon-32x32.png' | relative_url }}" sizes="32x32">
+  <link rel="icon" type="image/png" href="{{ '/images/favicon-192x192.png' | relative_url }}" sizes="192x192">
+  <link rel="manifest" href="{{ '/images/manifest.json' | relative_url }}">
+  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/museum.css' | relative_url }}">
+  {% if site.social %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "{{ site.social.type | default: "Person" }}",
+      "name": {{ site.social.name | default: site.author.name | jsonify }},
+      "url": {{ site.url | jsonify }}{% if site.author.email %},
+      "email": {{ site.author.email | jsonify }}{% endif %}{% if site.author.employer %},
+      "affiliation": {
+        "@type": "Organization",
+        "name": {{ site.author.employer | jsonify }}
+      }{% endif %},
+      "image": {{ "/images/xixishidi.jpg" | absolute_url | jsonify }}{% if site.social.links %},
+      "sameAs": {{ site.social.links | jsonify }}{% endif %}
+    }
+  </script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav">
+      <ul>
+        <li><a href="{{ '/' | relative_url }}#about">About</a></li>
+        <li><a href="{{ '/' | relative_url }}#research">Research</a></li>
+        <li><a href="{{ '/' | relative_url }}#publications">Publications</a></li>
+        <li><a href="{{ '/' | relative_url }}#projects">Projects</a></li>
+        <li><a href="{{ '/' | relative_url }}#experience">Experience</a></li>
+        <li><a href="{{ '/' | relative_url }}#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
+    {{ content }}
+  </main>
+  <footer class="site-footer">© {{ site.time | date: "%Y" }} {{ site.author.name }}.</footer>
+  <script>
+    (function () {
+      var btn = document.querySelector(".nav-toggle");
+      var nav = document.querySelector(".site-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", function () {
+          var on = nav.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", on ? "true" : "false");
+        });
+        nav.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            nav.classList.remove("is-open");
+            btn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var nodes = document.querySelectorAll(".reveal");
+      if (reduce) {
+        document.querySelectorAll("video").forEach(function (v) {
+          v.removeAttribute("autoplay");
+          v.pause();
+        });
+        nodes.forEach(function (el) { el.classList.add("is-in"); });
+        return;
+      }
+      if (!("IntersectionObserver" in window)) {
+        nodes.forEach(function (el) { el.classList.add("is-in"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+      nodes.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>

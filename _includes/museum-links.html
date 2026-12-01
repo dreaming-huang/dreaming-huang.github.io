@@ -1,0 +1,12 @@
+{% assign item = include.item %}
+{% capture links -%}
+{%- if item.paperurl -%}<a href="{{ item.paperurl }}" target="_blank" rel="noopener noreferrer">Paper</a>{%- endif -%}
+{%- if item.oralpresentationurl -%}{%- if item.paperurl -%}<span class="sep" aria-hidden="true"> / </span>{%- endif -%}<a href="{{ item.oralpresentationurl }}" target="_blank" rel="noopener noreferrer">Oral Presentation</a>{%- endif -%}
+{%- if item.projecturl -%}{%- if item.paperurl or item.oralpresentationurl -%}<span class="sep" aria-hidden="true"> / </span>{%- endif -%}<a href="{{ item.projecturl }}" target="_blank" rel="noopener noreferrer">Project</a>{%- endif -%}
+{%- if item.codeurl -%}{%- if item.paperurl or item.oralpresentationurl or item.projecturl -%}<span class="sep" aria-hidden="true"> / </span>{%- endif -%}<a href="{{ item.codeurl }}" target="_blank" rel="noopener noreferrer">Code</a>{%- endif -%}
+{%- if item.ppturl -%}{%- if item.paperurl or item.oralpresentationurl or item.projecturl or item.codeurl -%}<span class="sep" aria-hidden="true"> / </span>{%- endif -%}<a href="{{ item.ppturl | relative_url }}">PPT</a>{%- endif -%}
+{%- endcapture %}
+{% assign links = links | strip %}
+{% if links != "" %}
+<p class="text-links">{{ links }}</p>
+{% endif %}

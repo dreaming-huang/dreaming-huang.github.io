@@ -1,0 +1,14 @@
+{% assign pubs = site.publications | sort: "date" | reverse %}
+<div class="catalog">
+  {% for post in pubs %}
+  <article class="entry reveal">
+    {% include museum-media.html item=post variant="entry" %}
+    <div>
+      {% if post.venue %}<p class="venue">{{ post.venue }}</p>{% endif %}
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      {% include museum-authors.html item=post %}
+      {% include museum-links.html item=post %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
